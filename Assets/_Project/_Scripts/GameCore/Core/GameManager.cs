@@ -4,22 +4,14 @@ using System.Collections;
 
 namespace GameCore.Core
 {
-    public enum GameDifficulty
-    {
-        Easy,
-        Medium,
-        Hard
-    }
-
     public class GameManager : MonoBehaviour
     {
         public static GameManager Instance { get; private set; }
 
         public int CurrentScore { get; private set; }
         public int TotalScore { get; private set; }
-        public GameDifficulty CurrentDifficulty { get; private set; } = GameDifficulty.Easy;
+        public GameDifficulty CurrentDifficulty { get; private set; }
 
-        [SerializeField] private View.UI.UIScreen _difficultyScreen;
         [SerializeField] private View.UI.UIScreen _winScreen;
         [SerializeField] private View.UI.UIScreen _loseScreen;
         [SerializeField] private Misc.SceneManagment.SceneLoader _sceneLoader;
@@ -42,6 +34,7 @@ namespace GameCore.Core
             else
             {
                 Destroy(gameObject);
+                return;
             }
         }
 
@@ -54,30 +47,19 @@ namespace GameCore.Core
         private void Start()
         {
             Time.timeScale = 1.0f;
-            ShowDifficultyScreen();
-        }
-
-        public void ShowDifficultyScreen()
-        {
-            _difficultyScreen.StartScreen();
-            _isGameActive = false;
-        }
-
-        public void SetDifficulty(int difficultyIndex)
-        {
-            CurrentDifficulty = (GameDifficulty)difficultyIndex;
-            _difficultyScreen.CloseScreen();
+            CurrentDifficulty = GameSettings.SelectedDifficulty;
             StartGame();
         }
 
         public void StartGame()
         {
             _isGameActive = true;
-            _controller.OnGameStart(); // Запуск
             CurrentScore = 0;
             _timeLeft = MAX_TIME;
             UpdateScoreUI();
             UpdateTimerUI();
+
+            _controller.OnGameStart();
 
             if (_timerCoroutine != null)
                 StopCoroutine(_timerCoroutine);

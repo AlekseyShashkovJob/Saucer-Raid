@@ -26,7 +26,6 @@ namespace GameCore.Mole
             _constructor.BuildField();
             _flyingMoleSpawner.Init();
             _peekingMoleSpawner.Init();
-            Core.GameManager.Instance.ShowDifficultyScreen();
         }
 
         public void OnGameStart()
